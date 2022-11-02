@@ -1,3 +1,21 @@
+//----------------------------------------------------------------------------
+  // Group: Phasing Interface
+  //----------------------------------------------------------------------------
+  //
+  // These methods implement an interface which allows all components to step
+  // through a standard schedule of phases, or a customized schedule, and
+  // also an API to allow independent phase domains which can jump like state
+  // machines to reflect behavior e.g. power domains on the DUT in different
+  // portions of the testbench. The phase tasks and functions are the phase
+  // name with the _phase suffix. For example, the build phase function is
+  // <build_phase>.
+  //
+  // All processes associated with a task-based phase are killed when the phase
+  // ends. See <uvm_task_phase> for more details.
+  //---------------------------------------------------------------------------
+
+
+
 # BUILD_PHASE
 
 UVM Phases are a synchronizing mechanism for the environment
