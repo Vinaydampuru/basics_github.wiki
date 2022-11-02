@@ -10,3 +10,64 @@ Configuration for a component should be done before a component is created.
 All UVM components should be created in this phase.
 
 
+
+
+ // Function: build_phase
+  //
+  // The <uvm_build_phase> phase implementation method.
+  //
+  // Any override should call super.build_phase(phase) to execute the automatic
+  // configuration of fields registered in the component by calling 
+  // <apply_config_settings>.
+  // To turn off automatic configuration for a component, 
+  // do not call super.build_phase(phase).
+  //
+  // This method should never be called directly. 
+
+  extern virtual function void build_phase(uvm_phase phase);
+
+  // For backward compatibility the base <build_phase> method calls <build>.
+  extern virtual function void build();
+
+
+  // Function: connect_phase
+  //
+  // The <uvm_connect_phase> phase implementation method.
+  //
+  // This method should never be called directly. 
+
+  extern virtual function void connect_phase(uvm_phase phase);
+
+  // For backward compatibility the base connect_phase method calls connect.
+  extern virtual function void connect();
+
+
+
+
+// phase methods
+//--------------
+// these are prototypes for the methods to be implemented in user components
+// build_phase() has a default implementation, the others have an empty default
+
+function void uvm_component::build_phase(uvm_phase phase);
+  m_build_done = 1;
+  build();
+endfunction
+
+// Backward compatibility build function
+
+function void uvm_component::build();
+  m_build_done = 1;
+  apply_config_settings(print_config_matches);
+  if(m_phasing_active == 0) begin
+    uvm_report_warning("UVM_DEPRECATED", "build()/build_phase() has been called explicitly, outside of the phasing system. This usage of build is deprecated and may lead to unexpected behavior.");
+  end
+endfunction
+
+// these phase methods are common to all components in UVM. For backward
+// compatibility, they call the old style name (without the _phse)
+
+function void uvm_component::connect_phase(uvm_phase phase);
+  connect();
+  return; 
+endfunction
