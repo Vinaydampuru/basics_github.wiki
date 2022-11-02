@@ -1,49 +1,16 @@
-// Class: uvm_phase
-//
-//------------------------------------------------------------------------------
-//
-// This base class defines everything about a phase: behavior, state, and context.
-//
-// To define behavior, it is extended by UVM or the user to create singleton
-// objects which capture the definition of what the phase does and how it does it.
-// These are then cloned to produce multiple nodes which are hooked up in a graph
-// structure to provide context: which phases follow which, and to hold the state
-// of the phase throughout its lifetime.
-// UVM provides default extensions of this class for the standard runtime phases.
-// VIP Providers can likewise extend this class to define the phase functor for a
-// particular component context as required.
-//
-// This base class defines everything about a phase: behavior, state, and context.
-//
-// To define behavior, it is extended by UVM or the user to create singleton
-// objects which capture the definition of what the phase does and how it does it.
-// These are then cloned to produce multiple nodes which are hooked up in a graph
-// structure to provide context: which phases follow which, and to hold the state
-// of the phase throughout its lifetime.
-// UVM provides default extensions of this class for the standard runtime phases.
-// VIP Providers can likewise extend this class to define the phase functor for a
-// particular component context as required.
-//
-// *Phase Definition*
-//
-// Singleton instances of those extensions are provided as package variables.
-// These instances define the attributes of the phase (not what state it is in)
-// They are then cloned into schedule nodes which point back to one of these
-// implementations, and calls its virtual task or function methods on each
-// participating component.
-// It is the base class for phase functors, for both predefined and
-// user-defined phases. Per-component overrides can use a customized imp.
-//
-// To create custom phases, do not extend uvm_phase directly: see the
-// three predefined extended classes below which encapsulate behavior for
-// different phase types: task, bottom-up function and top-down function.
-//
-// Extend the appropriate one of these to create a uvm_YOURNAME_phase class
-// (or YOURPREFIX_NAME_phase class) for each phase, containing the default
-// implementation of the new phase, which must be a uvm_component-compatible
-// delegate, and which may be a ~null~ implementation. Instantiate a singleton
-// instance of that class for your code to use when a phase handle is required.
-// If your custom phase depends on methods that are not in uvm_component, but
+# uvm_phase  
+
+This is a base_class defines everything about a phase: behavior, state, and context.  
+To define behavior, it is extended by UVM or the user to create singleton objects which capture the definition of what the phase does and how it does it. These are then cloned to produce multiple nodes which are hooked up in a graph structure to provide context: which phases follow which, and to hold the state of the phase throughout its lifetime.  
+
+UVM provides default extensions of this class for the standard runtime phases. VIP Providers can likewise extend this class to define the phase functor for a particular component context as required.  
+
+## Phase Definition  
+Singleton instances of those extensions are provided as package variables. These instances define the attributes of the phase (not what state it is in) They are then cloned into schedule nodes which point back to one of these implementations, and calls its virtual task or function methods on each participating component.  
+
+It is the base class for phase functors, for both predefined and user-defined phases. Per-component overrides can use a customized imp. To create custom phases, do not extend uvm_phase directly: see the three predefined extended classes below which encapsulate behavior for different phase types: task, bottom-up function and top-down function.  
+
+Extend the appropriate one of these to create a uvm_YOURNAME_phase class (or YOURPREFIX_NAME_phase class) for each phase, containing the default implementation of the new phase, which must be a uvm_component-compatible delegate, and which may be a ~null~ implementation. Instantiate a singleton instance of that class for your code to use when a phase handle is required. If your custom phase depends on methods that are not in uvm_component, but
 // are within an extended class, then extend the base YOURPREFIX_NAME_phase
 // class with parameterized component class context as required, to create a
 // specialized functor which calls your extended component class methods.
