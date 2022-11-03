@@ -10,15 +10,17 @@ Singleton instances of those extensions are provided as package variables. These
 
 It is the base class for phase functors, for both predefined and user-defined phases. Per-component overrides can use a customized imp. To create custom phases, do not extend uvm_phase directly: see the three predefined extended classes below which encapsulate behavior for different phase types: task, bottom-up function and top-down function.  
 
-Extend the appropriate one of these to create a uvm_YOURNAME_phase class (or YOURPREFIX_NAME_phase class) for each phase, containing the default implementation of the new phase, which must be a uvm_component-compatible delegate, and which may be a ~null~ implementation. Instantiate a singleton instance of that class for your code to use when a phase handle is required. If your custom phase depends on methods that are not in uvm_component, but are within an extended class, then extend the base YOURPREFIX_NAME_phase class with parameterized component class context as required, to create a specialized functor which calls your extended component class methods. This scheme ensures compile-safety for your extended component classes while providing homogeneous base types for APIs and underlying data structures.  
+Extend the appropriate one of these to create a uvm_YOURNAME_phase class for each phase, containing the default implementation of the new phase, which must be a uvm_component-compatible delegate, and which may be a ~null~ implementation. Instantiate a singleton instance of that class for your code to use when a phase handle is required. If your custom phase depends on methods that are not in uvm_component, but are within an extended class, then extend the base YOURPREFIX_NAME_phase class with parameterized component class context as required, to create a specialized functor which calls your extended component class methods. This scheme ensures compile-safety for your extended component classes while providing homogeneous base types for APIs and underlying data structures.  
 
 ## Phase Context  
 
-A schedule is a coherent group of one or mode phase/state nodes linked together by a graph structure, allowing arbitrary linear/parallel relationships to be specified, and executed by stepping through them in the graph order. Each schedule node points to a phase and holds the execution state of that phase, and has optional links to other nodes for synchronization.  
+A schedule is a coherent group of one or more phase/state nodes linked together by a graph structure, allowing arbitrary linear/parallel relationships to be specified, and executed by stepping through them in the graph order. Each schedule node points to a phase and holds the execution state of that phase, and has optional links to other nodes for synchronization.  
 
 The main operations are: construct, add phases, and instantiate hierarchically within another schedule.  
 
-Structure is a DAG (Directed Acyclic Graph). Each instance is a node connected to others to form the graph. Hierarchy is overlaid with m_parent. Each node in the graph has zero or more successors, and zero or more predecessors. No nodes are completely isolated from others. Exactly one node has zero predecessors. This is the root node. Also the graph is acyclic, meaning for all nodes in the graph, by following the forward arrows you will never end up back where you started but you will eventually reach a node that has no successors.  
+Structure is a DAG (Directed Acyclic Graph).  
+
+Each instance is a node connected to others to form the graph. Hierarchy is overlaid with m_parent. Each node in the graph has zero or more successors, and zero or more predecessors. No nodes are completely isolated from others. Exactly one node has zero predecessors. This is the root node. Also the graph is acyclic, meaning for all nodes in the graph, by following the forward arrows you will never end up back where you started but you will eventually reach a node that has no successors.  
 
 ## Phase State  
 
@@ -32,8 +34,7 @@ Handles of this type uvm_phase are used frequently in the API, both by the user,
 
 class uvm_phase extends uvm_object;
 
-  //`uvm_object_utils(uvm_phase)
-
+  `uvm_object_utils(uvm_phase)
   `uvm_register_cb(uvm_phase, uvm_phase_cb)
 
 endclass
@@ -49,34 +50,66 @@ All processes associated with a task-based phase are killed when the phase ends.
 UVM Phases are a synchronizing mechanism for the environment. Phases are represented by callback methods, A set of predefined phases and corresponding callbacks are provided in uvm_component. The Method can be either a function or task.  
 Any class deriving from uvm_component may implement any or all of these callbacks, which are executed in a particular order  
 
-The top-level is a test and that test builds the testbench. In order to do this, the build_phase is necessary. The build_phase is the first phase in the flow and is the only phase that is called in a top-down manner starting with the test. Its purpose is to create all of the UVM components. Before we look at the example code, there are a few key points you need to remember for this phase.
-Every build_phase function should call super.build_phase first so that the build_phase function in the parent class is executed.
-Configuration for a component should be done before a component is created.
-All UVM components should be created in this phase.
+The top-level is a test and that test builds the testbench. In order to do this, the build_phase is necessary. The build_phase is the first phase in the flow and is the one of the phase that is called in a top-down manner starting with the test. Its purpose is to create all of the UVM components.  
+There are a few key points you need to remember for this phase.
+1. Every build_phase function should call super.build_phase first so that the build_phase function in the parent class is executed.
+2. Configuration for a component should be done before a component is created.
+3. All UVM components should be created in this phase.
 
 The **uvm_build_phase** phase implementation method.  
 
-Any override should call super.build_phase(phase) to execute the automatic configuration of fields registered in the component by calling <apply_config_settings>.  
-To turn off automatic configuration for a component,  
-do not call super.build_phase(phase).  
+1. Any override should call super.build_phase(phase) to execute the automatic configuration of fields registered in the component by calling <apply_config_settings>.  
+2. To turn off automatic configuration for a component, do not call super.build_phase(phase).  
 
-This method should never be called directly.  
+**syntax**:  
 
-extern virtual function void build_phase(uvm_phase phase);
+virtual function void build_phase(uvm_phase phase);
 
-For backward compatibility the base <build_phase> method calls <build>.
+**code snippet**:  
+```
 
-extern virtual function void build();
+```
+
+**output**:
+
+
+**Github lab link**:
+
+**Github log file link**:
+
+
 
 ## connect_phase  
 
 The <uvm_connect_phase> phase implementation method. This method should never be called directly.  
 
-extern virtual function void connect_phase(uvm_phase phase);
+**syntax**:  
 
-For backward compatibility the base connect_phase method calls connect.
+virtual function void connect_phase(uvm_phase phase);
 
-extern virtual function void connect();
+**code snippet**:  
+```
+
+```
+
+**output**:
+
+
+**Github lab link**:
+
+**Github log file link**:
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## phase methods  
 
