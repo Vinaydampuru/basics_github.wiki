@@ -97,6 +97,9 @@ virtual function void connect_phase(uvm_phase phase);
 
 **output**:
 
+![connect](https://user-images.githubusercontent.com/110411714/199652368-01a53d52-374f-40a9-88fe-02314252ca21.png)
+
+                  Fig : output for connect phase.
 
 **Github lab link**:
 
