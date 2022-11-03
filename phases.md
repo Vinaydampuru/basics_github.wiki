@@ -72,6 +72,9 @@ virtual function void build_phase(uvm_phase phase);
 
 **output**:
 
+![build](https://user-images.githubusercontent.com/110411714/199650720-f2cb6f67-90c6-4f29-8e65-b1106b371017.png)
+
+                    Fig : output for build phase.
 
 **Github lab link**:
 
