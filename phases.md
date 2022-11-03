@@ -134,8 +134,127 @@ The <uvm_connect_phase> phase implementation method. This method should never be
 virtual function void connect_phase(uvm_phase phase);
 
 **code snippet**:  
+
+code for objects    
+```
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+
+class object extends uvm_sequence_item;
+   rand int a;
+
+   `uvm_object_utils_begin(object)
+      `uvm_field_int(a,UVM_DEFAULT)
+   `uvm_object_utils_end
+
+   function new(string name = "object");
+      super.new(name);
+   endfunction
+endclass
+
+class object1 extends uvm_sequence#(object);
+   `uvm_object_utils(object1)
+
+   object obj;
+
+   function new(string name = "object1");
+      super.new(name);
+   endfunction
+
+   task body();
+      obj = object::type_id::create("obj");
+      start_item(obj);
+      assert(obj.randomize() with {a inside {1,2,3,4,5};});
+      `uvm_info(get_type_name(),$sformatf("a = %0d",obj.a),UVM_NONE)
+      finish_item(obj);
+   endtask
+endclass
 ```
 
+code for components  
+```
+class transmitter extends uvm_sequencer#(object);
+   `uvm_component_utils(transmitter)
+
+   object obj;
+  
+   function new(string name = "transmitter",uvm_component parent = null);
+      super.new(name,parent); 
+   endfunction
+endclass
+
+class reciever extends uvm_driver#(object);
+   `uvm_component_utils(reciever)
+
+   object obj;
+
+   function new(string name = "reciever",uvm_component parent = null);
+      super.new(name,parent);
+   endfunction
+
+   function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      obj = object::type_id::create("obj");
+   endfunction
+
+   task run_phase(uvm_phase phase);
+      forever begin
+         seq_item_port.get_next_item(obj);
+         `uvm_info(get_type_name(),$sformatf("a = %0d",obj.a),UVM_NONE)
+         seq_item_port.item_done();
+      end
+   endtask
+endclass
+
+class agent extends uvm_agent;
+   `uvm_component_utils(agent)
+  
+   transmitter trans;
+   reciever rec;
+  
+   function new(string name = "agent",uvm_component parent = null);
+      super.new(name,parent);
+   endfunction
+  
+   function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      trans = transmitter::type_id::create("trans",this);
+      rec = reciever::type_id::create("rec",this);
+   endfunction
+  
+   function void connect_phase(uvm_phase phase);
+      rec.seq_item_port.connect(trans.seq_item_export);
+   endfunction
+endclass
+
+class test extends uvm_test;
+   `uvm_component_utils(test)
+  
+   object1 obj1;
+   agent a;
+  
+   function new(string name = "test",uvm_component parent = null);
+      super.new(name,parent);
+   endfunction
+  
+   function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      obj1 = object1::type_id::create("obj1");
+      a = agent::type_id::create("a",this);
+   endfunction
+  
+   task run_phase(uvm_phase phase);
+      phase.raise_objection(this);
+      obj1.start(a.trans);
+      phase.drop_objection(this);
+   endtask
+endclass
+
+module top;
+   initial begin
+      run_test("test");
+   end
+endmodule
 ```
 
 **output**:
@@ -144,45 +263,6 @@ virtual function void connect_phase(uvm_phase phase);
 
                   Fig : output for connect phase.
 
-**Github lab link**:
+**Github lab link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/phases/connect_phase/uvm_connect_phase.sv
 
-**Github log file link**:
-
-
-
-
-
-
-
-
-
-
-
-
-
-## phase methods  
-
-These are prototypes for the methods to be implemented in user components build_phase() has a default implementation, the others have an empty default  
-
-function void uvm_component::build_phase(uvm_phase phase);
-   m_build_done = 1;
-   build();
-endfunction
-
-Backward compatibility build function
-
-function void uvm_component::build();
-   m_build_done = 1;
-   apply_config_settings(print_config_matches);
-   if(m_phasing_active == 0)
-   begin
-      uvm_report_warning("UVM_DEPRECATED", "build()/build_phase() has been called explicitly, outside of the phasing system. This usage of build is deprecated and may lead to unexpected behavior.");
-   end
-endfunction
-
-these phase methods are common to all components in UVM. For backward compatibility, they call the old style name (without the _phse)
-
-function void uvm_component::connect_phase(uvm_phase phase);
-   connect();
-   return; 
-endfunction
+**Github log file link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/phases/connect_phase/uvm_connect_phase.log
