@@ -67,7 +67,51 @@ virtual function void build_phase(uvm_phase phase);
 
 **code snippet**:  
 ```
+`include "uvm_macros.svh"
+import uvm_pkg::*;
 
+class object extends uvm_object;
+   `uvm_object_utils(object)
+   
+   rand int a;
+   rand int b;
+  
+   function new(string name = "object");
+      super.new(name);
+   endfunction
+endclass
+
+class test extends uvm_test;
+   `uvm_component_utils(test)
+
+   object obj;
+
+   function new(string name = "test",uvm_component parent = null);
+      super.new(name,parent);
+   endfunction
+   
+   function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+
+      if(obj == null)
+         `uvm_info(get_type_name(),"object for the class was not created",UVM_NONE)
+      else
+         `uvm_info(get_type_name(),"object for the class was created",UVM_NONE)
+
+      obj = object::type_id::create("obj");
+    
+      if(obj == null)
+         `uvm_info(get_type_name(),"object for the class was not created",UVM_NONE)
+      else
+         `uvm_info(get_type_name(),"object for the class was created",UVM_NONE)
+  endfunction
+endclass
+
+module top;
+   initial begin
+      run_test("test");
+   end
+endmodule
 ```
 
 **output**:
@@ -76,10 +120,9 @@ virtual function void build_phase(uvm_phase phase);
 
                     Fig : output for build phase.
 
-**Github lab link**:
+**Github lab link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/phases/build_phase/uvm_build_phase.sv
 
-**Github log file link**:
-
+**Github log file link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/phases/build_phase/uvm_build_phase.log
 
 
 ## connect_phase  
