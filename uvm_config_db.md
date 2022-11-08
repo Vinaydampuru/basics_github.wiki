@@ -1,4 +1,4 @@
-# UVM Configuration Database
+# UVM Configuration Database  
 
 Using uvm_config_db, is a base class which is derived from uvm_resource_db used to create a variable in the Database and set a value for that variable in any testbench components and the variables can be get into other testbench components without knowing their existence in the hierarchy.  
 It’s almost like making some class variables global or public. Any testbench component can place handles and get handles to objects. In the database, handles are identified by assigned ‘type’ and ‘name’.  
@@ -9,14 +9,15 @@ Any verification component using set() will set the variable into db and can als
 The variable can be shared globally or made available to one or more specific testbench components.  
 Verification components using get() check if there is a shared handle matching the used parameters. The get() function defines the object type, the name and hierarchical path to the object searched for.  
 
-**syntax**:
+**syntax**:  
 
 `uvm_config_db#(type)::method(uvm_component cntxt, string inst_name, string field_name, type value);`  
 
-where, **contxt** and **inst_name** are used to give the scope for the variable who have the permission to access the variable from db.  
-       **field_name** is used to give a variable name which is going to be stored into db.  
-       **value** is when it is **set()** method then it is the value for the variable declared.  
-       **value** is when it is **get()** method then it is the variable where the value from db has to be stored.  
+where as, 
+**contxt** and **inst_name** are used to give the scope for the variable who have the permission to access the variable from db.  
+**field_name** is used to give a variable name which is going to be stored into db.  
+**value** is when it is **set()** method then it is the value for the variable declared.  
+**value** is when it is **get()** method then it is the variable where the value from db has to be stored.  
 
 All the functions in uvm_config_db#(T) are static, so they must be called using the :: operator.  
 
@@ -38,13 +39,13 @@ The **cntxt** hierarchy is used to determine the setting's precedence in the dat
 
 `static function void set(uvm_component cntxt, string inst_name, string field_name, T value);`  
 
-## get() method
+## get() method  
 
 Get the value from **field_name** which is in **inst_name**, using component **cntxt** as the starting search point.  
 **inst_name** is an explicit instance name relative to **cntxt** and may be an empty string if the **cntxt** is the scope of that instance.  
 **field_name** is the specific field in the scope that is being searched for.  
 
-**syntax**:
+**syntax**:  
 
 `static function bit get(uvm_component cntxt, string inst_name, string field_name, inout T value);`  
 
@@ -205,4 +206,5 @@ endmodule:top
 
 **Github log_file link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/uvm_config_db/uvm_config_db_set.log  
 
-If the run-time ~+UVM_CONFIG_DB_TRACE~ command line option is specified, all configuration DB accesses (read and write) are displayed.
+**note**:
+* In runtime if you want for get the tracing info about set() and get() methods use `+UVM_CONFIG_DB_TRACE` command line arguments.
