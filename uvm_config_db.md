@@ -197,7 +197,9 @@ endmodule:top
 
 **output**:  
 
+![config_db](https://user-images.githubusercontent.com/110411714/200487917-63058d5b-2ed9-421a-aa3a-2ea3259ba7db.png)
 
+                    Fig-6: output for set(), get() and exists() method.
 
 **Github lab link**: https://github.com/muneeb-mbytes/UVM_Course/blob/b7_Team_BJT/uvm_config_db/uvm_config_db_set.sv  
 
